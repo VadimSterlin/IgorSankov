@@ -5,8 +5,17 @@
 button,summary{font:inherit;cursor:pointer}button{background:white;color:inherit;border:1px solid #41604d;border-radius:8px;padding:5px 10px}details{margin-top:16px;padding:14px;background:#edf4e9;border-radius:12px}dt{font-weight:700}dd{margin:0 0 8px;overflow-wrap:anywhere}button:focus-visible,summary:focus-visible{outline:3px solid #a95026;outline-offset:3px}
 .crypto code{overflow-wrap:anywhere;user-select:all}
 .crypto-qr{display:block;width:min(176px,100%);height:auto;margin:12px 0;padding:12px;background:white;border-radius:8px}
+
+:root{color-scheme:light} .preferences{display:flex;flex-wrap:wrap;gap:10px;font-size:.875rem}
+.preferences select{font:inherit;padding:5px;border:1px solid #687c70;border-radius:6px;color:inherit;background:#fff}
+[data-theme="dark"]{color-scheme:dark}
+[data-theme="dark"] body{background:#121d18;color:#e8f4ec}
+[data-theme="dark"] section{background:#1b2b23}
+[data-theme="dark"] .hero{background:#204937}
+[data-theme="dark"] .grid div,[data-theme="dark"] details{background:#243a2e}
+[data-theme="dark"] button,[data-theme="dark"] select{background:#192b22;border-color:#78998a}
 </style></head><body>
-<nav aria-label="Навигация"><strong>Игорь Санков</strong><a href="#story">Моя история</a><a href="#budget">Смета</a><a href="#help">Как помочь</a><a href="#reports">Отчёты</a><a href="#myovea">Миовея</a></nav>
+<nav aria-label="Навигация"><strong>Игорь Санков</strong><a href="#story">Моя история</a><a href="#budget">Смета</a><a href="#help">Как помочь</a><a href="#reports">Отчёты</a><a href="#myovea">Миовея</a><div class="preferences"><label><span id="language-label">Язык</span> <select id="language"><option value="auto">Авто</option><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option></select></label><label><span id="theme-label">Тема</span> <select id="theme"><option value="auto">Авто</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></label></div></nav>
 <main>
 <header class="hero">
   <p class="tag">Сбор на лечение и реабилитацию открыт</p>
@@ -65,6 +74,59 @@ button,summary{font:inherit;cursor:pointer}button{background:white;color:inherit
 <section id="reports"><h2>Где смотреть отчёты</h2><p>Буду отчитываться в Instagram по ходу сбора. Там покажу, сколько поступило, на что ушли деньги, и выложу чеки и подтверждения расходов. Там же буду рассказывать, как продвигается лечение и реабилитация.</p><a href="https://www.instagram.com/igor_sankov/">Отчёты и новости в Instagram</a></section>
 <section id="myovea"><h2>Что ещё я делаю</h2><p>Я работаю над «Миовеей», проектом для людей с мышечными заболеваниями. Одна из первых задач проекта: создать регистр пациентов. А мечта на будущее у меня, как обычно, скромная. Хочу открыть в России клинику для людей с мышечной дистрофией и лабораторию, где смогут разрабатывать препараты для таких заболеваний.</p></section>
 </main><footer><small>Игорь Санков · Сбор на лечение и реабилитацию</small></footer><script>
+const translations = new Map([["Игорь Санков. История и сбор", "Igor Sankov | Treatment fundraiser"], ["Игорь Санков", "Igor Sankov"], ["Навигация", "Navigation"], ["Моя история", "My story"], ["Смета", "Costs"], ["Как помочь", "How to help"], ["Отчёты", "Updates"], ["Миовея", "Myovea"], ["Сбор на лечение и реабилитацию открыт", "The treatment and rehabilitation fundraiser is open"], ["Привет, банда! Я Игорь Санков.", "Hey, everyone! I’m Igor Sankov."], ["Мечтаю поиграть с сыном в футбол", "I dream of playing football with my son"], ["Счёт, так уж и быть, пусть будет в его пользу.", "I’ll even let him win."], ["У меня мышечная дистрофия LGMD2I/R9. Я собираю на первый год лечения Welgemda и реабилитацию, чтобы как можно дольше оставаться на ногах и самому делать то, из чего состоит моя жизнь.", "I have limb-girdle muscular dystrophy (LGMD2I/R9). I’m raising money for my first year of Welgemda and rehabilitation so I can stay on my feet and keep doing the everyday things that make up my life for as long as I can."], ["Помочь с лечением", "Help fund my treatment"], ["Как это выглядит в обычный день", "What an ordinary day looks like"], ["Я работаю в рекламе и маркетинге. Мы с женой растим сына. И когда я пишу, что хочу оставаться на ногах, я имею в виду вполне конкретные вещи. Хочу сам выйти из дома по делам, работать и проводить время с семьёй. А с сыном, если получится, ещё и мяч погонять.", "I work in advertising and marketing, and my wife and I are raising our son. When I say I want to stay on my feet, I mean things like getting out of the house on my own, working, and spending time with my family. And if I can, kicking a ball around with my son."], ["При мышечной дистрофии силы уходят постепенно. То, что раньше было обычным движением, теперь требует усилий. Иногда болит нога, и тогда приходится думать даже о том, как пройти и не упасть. Со стороны это может выглядеть как несколько шагов. А ты в этот момент уже прикидываешь, хватит ли сил на дорогу обратно.", "With muscular dystrophy, you lose strength gradually. Movements I used to make without thinking now take effort. When my leg hurts, I have to think about how to get across a room without falling. It might look like a few steps. I’m already wondering whether I’ll have enough energy to get back."], ["Самое тяжёлое для меня в этом то, что круг привычных дел постепенно сужается. Я хочу как можно дольше сам решать, куда идти и что делать. И очень хочу быть рядом, пока растёт сын.", "The hardest part for me is watching my world get a little smaller. I want to keep deciding for myself where I go and what I do. And I want to be there while my son grows up."], ["Помните, я ждал препарат? Есть новости", "Remember that treatment I was waiting for? There’s news"], ["Кто давно со мной, помнит мои сборы на реабилитацию. Я тогда рассказывал, что жду препарат для моего типа мышечной дистрофии. 23 ноября 2026 года FDA одобрило Welgemda в США для взрослых и детей с LGMD2I/R9 весом от 30 кг.", "If you’ve followed me for a while, you might remember my rehabilitation fundraisers. Back then I talked about waiting for a treatment for my type of muscular dystrophy. On November 23, 2026, the FDA approved Welgemda in the United States for adults and children with LGMD2I/R9 who weigh at least 30 kg."], ["Теперь сбор открыт на две вещи: препарат на первые 12 месяцев и год реабилитации. Ниже я расписал, сколько нужно на каждую из них и как можно помочь.", "This fundraiser covers my first 12 months of medication and a year of rehabilitation. Below is what each costs and how you can help."], ["Сообщение FDA о Welgemda", "FDA announcement on Welgemda"], ["На что я собираю", "What I’m raising money for"], ["Welgemda на 12 месяцев", "12 months of Welgemda"], ["Подтверждённая стоимость препарата на первый год.", "Confirmed cost of the medication for the first year."], ["Год реабилитации", "One year of rehabilitation"], ["В сумму входят реабилитация, проживание и питание.", "Includes rehabilitation, accommodation, and meals."], ["Выберите удобный способ перевода. Если сейчас удобнее помочь репостом,", "Choose a payment option below. You can also"], ["поделитесь моей историей из Instagram", "share my story on Instagram"], [". Спасибо, что прочитали и что вы рядом.", ". Thanks for reading and for being here."], ["Перевод по СБП", "Russia’s Faster Payments System (SBP)"], ["Получатель: Игорь С.", "Recipient: Igor S."], ["ВТБ, Альфа-Банк, ЮMoney, Ozon Банк, Wildberries Банк.", "VTB, Alfa-Bank, YooMoney, Ozon Bank, Wildberries Bank."], ["Копировать номер", "Copy number"], ["Перевод по номеру карты", "Transfer by card number"], ["Карта «Мир», ВТБ.", "VTB Mir card."], ["Копировать номер карты", "Copy card number"], ["Криптовалюта", "Cryptocurrency"], ["Перед переводом проверьте монету и сеть.", "Check the currency and network before sending."], ["Сеть Bitcoin", "Bitcoin network"], ["Копировать адрес BTC", "Copy BTC address"], ["QR-код: BTC, сеть Bitcoin", "QR code: BTC on Bitcoin"], ["USDT (TRC20) или TRON (TRX)", "USDT (TRC20) or TRON (TRX)"], ["Сеть Tron. Адрес для обоих вариантов:", "Tron network. Both use this address:"], ["Копировать адрес Tron", "Copy Tron address"], ["QR-код: USDT (TRC20) и TRX, сеть Tron", "QR code: USDT (TRC20) and TRX on Tron"], ["Копилка ВТБ", "VTB collection page"], ["Для клиентов ВТБ. Лимит копилки: 10 млн ₽.", "For VTB customers. Collection limit: ₽10 million."], ["Открыть копилку ВТБ", "Open VTB collection page"], ["Перевод по банковским реквизитам", "Bank transfer details"], ["Получатель", "Recipient"], ["Счёт получателя", "Recipient account"], ["Банк получателя", "Recipient bank"], ["Филиал № 2351 Банка ВТБ (публичное акционерное общество) в г. Краснодаре", "VTB Bank (PJSC), Branch No. 2351, Krasnodar"], ["БИК", "Bank identification code"], ["ИНН банка", "Bank tax ID"], ["КПП банка", "Bank registration code"], ["Корреспондентский счёт", "Correspondent account"], ["Дата открытия счёта", "Account opening date"], ["Копировать реквизиты", "Copy bank details"], ["Где смотреть отчёты", "Where I post updates"], ["Буду отчитываться в Instagram по ходу сбора. Там покажу, сколько поступило, на что ушли деньги, и выложу чеки и подтверждения расходов. Там же буду рассказывать, как продвигается лечение и реабилитация.", "I’ll post updates on Instagram as the fundraiser progresses. I’ll share how much has come in, where it went, and receipts for expenses. I’ll also share how treatment and rehabilitation are going."], ["Отчёты и новости в Instagram", "Reports and updates on Instagram"], ["Что ещё я делаю", "What else I’m working on"], ["Я работаю над «Миовеей», проектом для людей с мышечными заболеваниями. Одна из первых задач проекта: создать регистр пациентов. А мечта на будущее у меня, как обычно, скромная. Хочу открыть в России клинику для людей с мышечной дистрофией и лабораторию, где смогут разрабатывать препараты для таких заболеваний.", "I’m building Myovea, a project for people with muscle diseases. One of its first goals is to create a patient registry. My long-term dream is modest as usual: to open a clinic in Russia for people with muscular dystrophy and a lab that can develop treatments for these diseases."], ["Игорь Санков · Сбор на лечение и реабилитацию", "Igor Sankov · Treatment and rehabilitation fundraiser"], ["до €300 000", "to €300 000"]]);
+const language = document.getElementById('language');
+const theme = document.getElementById('theme');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+function preference(key, value) {
+  try {
+    if (value !== undefined) localStorage.setItem(key, value);
+    return localStorage.getItem(key) || 'auto';
+  } catch { return 'auto'; }
+}
+const localized = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while (walker.nextNode()) {
+  const node = walker.currentNode;
+  if (translations.has(node.nodeValue.trim())) localized.push([node, node.nodeValue]);
+}
+const attributes = Array.from(document.querySelectorAll('img[alt], nav[aria-label]'), (el) => {
+  const name = el.hasAttribute('alt') ? 'alt' : 'aria-label';
+  return [el, name, el.getAttribute(name)];
+});
+const russianTitle = document.title;
+function applyLanguage() {
+  const primary = navigator.languages?.[0] || navigator.language || 'ru';
+  const lang = language.value === 'auto' ? (/^ru(?:-|$)/i.test(primary) ? 'ru' : 'en') : language.value;
+  const en = lang === 'en';
+  document.documentElement.lang = lang;
+  document.title = en ? translations.get(russianTitle) : russianTitle;
+  for (const [node, original] of localized) {
+    node.nodeValue = en ? original.replace(original.trim(), translations.get(original.trim())) : original;
+  }
+  for (const [el, name, original] of attributes) {
+    el.setAttribute(name, en ? translations.get(original) || original : original);
+  }
+  document.getElementById('language-label').textContent = en ? 'Language' : 'Язык';
+  document.getElementById('theme-label').textContent = en ? 'Theme' : 'Тема';
+  language.options[0].textContent = theme.options[0].textContent = en ? 'Auto' : 'Авто';
+  theme.options[1].textContent = en ? 'Light' : 'Светлая';
+  theme.options[2].textContent = en ? 'Dark' : 'Тёмная';
+  document.getElementById('copy-status').textContent = '';
+}
+function applyTheme() {
+  document.documentElement.dataset.theme = theme.value === 'auto'
+    ? (systemTheme.matches ? 'dark' : 'light') : theme.value;
+}
+language.value = preference('igor-language');
+theme.value = preference('igor-theme');
+language.addEventListener('change', () => { preference('igor-language', language.value); applyLanguage(); });
+theme.addEventListener('change', () => { preference('igor-theme', theme.value); applyTheme(); });
+window.addEventListener('languagechange', applyLanguage);
+systemTheme.addEventListener('change', applyTheme);
+applyLanguage();
+applyTheme();
+
 const status = document.getElementById('copy-status');
 document.querySelectorAll('[data-copy]').forEach((button) => {
   button.addEventListener('click', async () => {
@@ -75,14 +137,14 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
       : target.textContent.trim());
     try {
       await navigator.clipboard.writeText(value);
-      status.textContent = 'Скопировано.';
+      status.textContent = document.documentElement.lang === 'en' ? 'Copied.' : 'Скопировано.';
     } catch {
       const selection = window.getSelection();
       const range = document.createRange();
       range.selectNodeContents(target);
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent = 'Текст выделен. Скопируйте его вручную.';
+      status.textContent = document.documentElement.lang === 'en' ? 'Text selected. Copy it manually.' : 'Текст выделен. Скопируйте его вручную.';
     }
   });
 });
